@@ -38,7 +38,7 @@ binary_sensor:
 ```
 
 # Alarm last event
-sensor.ialarm_last_event reports the last event (that you can check in the alarm webui).
+sensor.ialarm_last_event reports the last event (that you can check in the alarm webui http://192.168.1.x/SystemLog.htm).
 Usually this is a string with date that reports:
 * alarm trigger/cancel/armed/disarmed
 * sensor error (connectivity problem)
@@ -72,4 +72,59 @@ show_empty: false
 state_filter:
   - 'on'
 type: entity-filter
+```
+
+# scripts:
+you can use scripts to do stuff
+## cancel a triggered alarm (without removing armed state)
+
+```
+    ialarm_cancel:
+      alias: Cancella notifica antifurto
+      sequence:
+          service: mqtt.publish
+          data:
+            topic: ialarm/alarm/set
+            payload: cancel
+            qos: 2
+```
+
+# automations:
+
+## last event notification:
+this sends you via [notify.telegram](https://www.home-assistant.io/integrations/telegram/) the last event string (you can use any other kind of notification provider):
+
+```
+- id: eventi-antifurto
+  alias: Eventi antifurto
+  trigger:
+     platform: state
+     entity_id: sensor.ialarm_last_event
+  action:
+    service: notify.telegram
+    data_template:
+      message: >
+        Notifica dall'antifurto: {{ trigger.to_state.state }}  
+```
+
+## send some snapshots from your ip camera on alarm disarmed or triggered
+script.ip_camera_snapshots is your user defined script that actually sends images, I won't describe here how to do it.
+
+```
+- id: allarme_disabilitato
+  alias: Snapshot se Allarme disarmed/triggered
+  trigger:
+  - entity_id: alarm_control_panel.ialarm
+    platform: state
+    from: armed_away
+    to: disarmed
+  - entity_id: alarm_control_panel.ialarm
+    platform: state
+    from: armed_home
+    to: disarmed    
+  - entity_id: alarm_control_panel.ialarm
+    platform: state
+    to: triggered
+  action:
+    - service: script.ip_camera_snapshots
 ```
