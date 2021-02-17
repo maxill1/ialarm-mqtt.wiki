@@ -1,10 +1,25 @@
-# Enable discovery
-To use home assistant make sure that discovery is enabled in config.json:
+
+# Enable/disable discovery
+To use home assistant make sure that discovery is enabled in config.json (default is true):
 
 "hadiscovery": {
     "enabled" : true
    [...other properties]
 }
+
+# Settings:
+Optionally you can edit "hadiscovery" and topic structure (code, zone name prefix, icons etc) in config.json.
+
+By changing "zones" you can define custom behaviour for devices. In this example i changed the water leak sensor (zone 16) to report a Normally Open (NO) contact type, with device class "moisture" (see HA wiki for [device_class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) info), and i forced the sensor to use the "open" property as status for binary sensor.
+```
+    "zones": {
+        "16": {
+            "contactType": "NO",
+            "device_class": "moisture",
+            "statusProperty": "open"
+        }
+    }
+```
 
 # Custom sensor (template)
 every binary_sensor reports this data (example: binary_sensor.zona_1_ingresso):
