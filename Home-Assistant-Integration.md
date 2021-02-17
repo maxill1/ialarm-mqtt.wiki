@@ -26,7 +26,7 @@ type: Ritardata
 friendly_name: Zona 1 Ingresso
 device_class: door
 ```
-you can use [home assistant template](https://www.home-assistant.io/integrations/binary_sensor.template/) to define a sensor o binary_sensor you may need:
+you can use [home assistant template sensors](https://www.home-assistant.io/integrations/binary_sensor.template/) to define a sensor o binary_sensor you may need:
 ```
 binary_sensor:
   - platform: template
@@ -37,6 +37,16 @@ binary_sensor:
           {{ state_attr('binary_sensor.zona_1_door', 'lowbat')}}
 ```
 
+# Alarm last event
+sensor.ialarm_last_event reports the last event (that you can check in the alarm webui).
+Usually this is a string with date that reports:
+* alarm trigger/cancel/armed/disarmed
+* sensor error (connectivity problem)
+* sensor tamper
+* sensor battery low
+* power line failure
+
+You can use it in an automation to send the content via telegram, [HA notifications](https://www.home-assistant.io/integrations/notify/), etc.
 
 # Entities card:
 
