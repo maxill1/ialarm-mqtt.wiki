@@ -2,16 +2,18 @@
 # Enable/disable discovery
 To use home assistant make sure that discovery is enabled in config.json (default is true):
 
+```json
 "hadiscovery": {
     "enabled" : true
    [...other properties]
 }
+```
 
 # Settings:
 Optionally you can edit "hadiscovery" and topic structure (code, zone name prefix, icons etc) in config.json.
 
 By changing "zones" you can define custom behaviour for devices. In this example i changed the water leak sensor (zone 16) to report a Normally Open (NO) contact type, with device class "moisture" (see HA wiki for [device_class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) info), and i forced the sensor to use the "open" property as status for binary sensor.
-```
+```json
     "zones": {
         "16": {
             "contactType": "NO",
@@ -24,7 +26,7 @@ By changing "zones" you can define custom behaviour for devices. In this example
 # Custom sensor (template)
 every binary_sensor reports this data (example: binary_sensor.zona_1_ingresso):
 
-```
+```yaml
 alarm: false
 bypass: false
 fault: false
@@ -42,7 +44,7 @@ friendly_name: Zona 1 Ingresso
 device_class: door
 ```
 you can use [home assistant template sensors](https://www.home-assistant.io/integrations/binary_sensor.template/) to define a sensor o binary_sensor you may need:
-```
+```yaml
 binary_sensor:
   - platform: template
     sensors:
@@ -67,7 +69,7 @@ You can use it in an automation to send the content via telegram, [HA notificati
 
 To check if a sensor is reporting activity (open, error, battery low, etc) you can configure on lovelace an entity-filter
 
-```
+```yaml
 card:
   show_header_toggle: false
   title: Sensors reporting OPEN
@@ -93,7 +95,7 @@ type: entity-filter
 you can use scripts to do stuff
 ## cancel a triggered alarm (without removing armed state)
 
-```
+```yaml
     ialarm_cancel:
       alias: Cancella notifica antifurto
       sequence:
@@ -109,7 +111,7 @@ you can use scripts to do stuff
 ## last event notification:
 this sends you via [notify.telegram](https://www.home-assistant.io/integrations/telegram/) the last event string (you can use any other kind of notification provider):
 
-```
+```yaml
 - id: eventi-antifurto
   alias: Eventi antifurto
   trigger:
@@ -125,7 +127,7 @@ this sends you via [notify.telegram](https://www.home-assistant.io/integrations/
 ## send some snapshots from your ip camera on alarm disarmed or triggered
 script.ip_camera_snapshots is your user defined script that actually sends images, I won't describe here how to do it.
 
-```
+```yaml
 - id: allarme_disabilitato
   alias: Snapshot se Allarme disarmed/triggered
   trigger:
