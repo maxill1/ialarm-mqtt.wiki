@@ -16,6 +16,8 @@ edit [config.json](config.json) and adjust "mqtt" and "server" settings accordin
 
 **password**: alarm web panel password
 
+**pages**:  optional custom pages for scraping default are ["/RemoteCtr.htm", "/Zone.htm", "/SystemLog.htm" ]
+
 **zones**: number of zones to publish/handle. Can be a number (40 means all from 1 to 40) or an array of included zones: [1,2,3,4,5,6,15,19,22]
 
 **polling status**: the milliseconds to poll for status change
@@ -28,6 +30,11 @@ edit [config.json](config.json) and adjust "mqtt" and "server" settings accordin
         "port": "80",
         "username": "admin", 
         "password": "password", 
+        "pages": [
+            "/RemoteCtr.htm",
+            "/Zone.htm",
+            "/SystemLog.htm"
+        ],
         "zones": 40,
         "polling" : {
             "status" : 30000,
