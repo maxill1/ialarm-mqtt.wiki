@@ -191,7 +191,7 @@ Most of the sensors are normally closed but some water leak works as normally op
         "39": {
             "contactType": "NO",
             "device_class": "moisture",
-            "statusProperty": "open"
+            "statusProperty": "fault"
         }
     }
 
