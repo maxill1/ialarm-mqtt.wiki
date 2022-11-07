@@ -8,18 +8,19 @@ ialarm-mqtt can be used directly via nodejs/npx or via docker/docker-compose
 
 ## running with docker image
 
-_Note: in this example **/path/to/my/config** is the path to your config.json file, change it according to your needs. Examples:_
-* /home/pi/ialarm/config.json:/config
-* /home/user/ialarm/config.json:/config
-* /opt/docker/ialarm/config.json:/config
+_Note: in this example **/path/to/my/config** is the path to your config.yaml/config.json file, change it according to your needs. Examples:_
+* /home/pi/ialarm/config.json:/config/config.json
+* /home/user/ialarm/config.yaml:/config/config.yaml
+* /opt/docker/ialarm/config.json:/config/config.json
 
+### docker run
 run this command in your container host:
 
 ```console
-docker run --name ialarm-mqtt --restart always -v /path/to/my/config:/config maxill1/ialarm-mqtt:latest
+docker run --name ialarm-mqtt --restart always -v /path/to/my/config/config.yaml:/config/config.yaml maxill1/ialarm-mqtt:latest
 ```
 
-or using docker-compose:
+### docker-compose
 
 ```yaml
 version: '3.3'
@@ -28,17 +29,18 @@ services:
     image: maxill1/ialarm-mqtt:latest
     container_name: ialarm-mqtt
     volumes:
-        - /path/to/my/config:/config
+        - /path/to/my/config/config.yaml:/config/config.yaml
+      # - /path/to/my/config:/config #you can also point to a folder containing config.yaml
     restart: always
 ```
 
-for testing version use the **dev** tag:
+
+### development builds
+docker images tagged as **dev** will expose development builds. You can test them with **docker run** or **docker-compose** just changing tag:
 
 ```console
-docker run --name ialarm-mqtt --restart always -v /path/to/my/config:/config maxill1/ialarm-mqtt:dev
+docker run --name ialarm-mqtt --restart always -v /path/to/my/config/config.yaml:/config/config.yaml maxill1/ialarm-mqtt:dev
 ```
-
-or using docker-compose:
 
 ```yaml
 version: '3.3'
@@ -47,20 +49,21 @@ services:
     image: maxill1/ialarm-mqtt:dev
     container_name: ialarm-mqtt
     volumes:
-        - /path/to/my/config:/config
+        - /path/to/my/config/config.yaml:/config/config.yaml
+      # - /path/to/my/config:/config #you can also point to a folder containing config.yaml
     restart: always
 ```
 
 ## running with nodejs
 
 ```console
-npx ialarm-mqtt
+npx ialarm-mqtt -c /path/to/my/config.yaml
 
 ```
 or 
 
 ```console
 npm install -g ialarm-mqtt 
-ialarm-mqtt -c /path/to/my/config
+ialarm-mqtt -c /path/to/my/config.yaml
 ```
 
