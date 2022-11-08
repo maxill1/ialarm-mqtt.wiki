@@ -1,198 +1,138 @@
 configuration file is located in module folder or can be passed to ialarm-mqtt via -c argument:
 ```console
-ialarm-mqtt -c /path/to/my/config
+ialarm-mqtt -c /path/to/my/config/config.yaml
 ```
 
-edit [config.json](config.json) and adjust "mqtt" and "server" settings according to your need. 
+edit [config.yaml](https://github.com/maxill1/ialarm-mqtt/blob/master/templates/tmpl.config.yaml) and adjust "mqtt" and "server" settings according to your need. 
 
-### servers
+### yaml file
 
-#### alarm web panel
-**host**: alarm web panel ip
-
-**port**: alarm web panel port
-
-**username**: alarm web panel username
-
-**password**: alarm web panel password
-
-**pages**:  optional custom pages for scraping default are ["/RemoteCtr.htm", "/Zone.htm", "/SystemLog.htm" ]
-
-**zones**: number of zones to publish/handle. Can be a number (40 means all from 1 to 40) or an array of included zones: [1,2,3,4,5,6,15,19,22]
-
-**polling status**: the milliseconds to poll for status change
-
-**polling status**: the milliseconds to poll for events change
-
-```json
-"server" : {
-        "host": "192.168.1.x", 
-        "port": "80",
-        "username": "admin", 
-        "password": "password", 
-        "pages": [
-            "/RemoteCtr.htm",
-            "/Zone.htm",
-            "/SystemLog.htm"
-        ],
-        "zones": 40,
-        "polling" : {
-            "status" : 30000,
-            "events" : 10000
-        }
-    }
-```
-
-#### mqtt
-**host**: mqtt server ip
-
-**port**: mqtt server port
-
-**username**: mqtt server username
-
-**password**: mqtt server password
-
-**clientId**: mqtt client id (unique: if already exists mqtt server will disconnect the first. To autogenerate a random client id remove the 'clientId' property)
-
-```json
-    "mqtt" : {
-        "host": "192.168.1.x",
-        "port": "1883",
-        "username": "admin",
-        "password": "password", 
-        "clientId": "ialarm-mqtt"
-    }
-```
-
-### topics
-**topics.availability**: Last will topic for online/offline
-
-**topics.availability**: errors
-
-**topics.alarm.state**: current alarm status
-
-**topics.alarm.command**: alarm set command
-
-**topics.alarm.event**: last event string as recorded in the alarm log
-
-**topics.alarm.discovery**: false=disable discovery (empty /config topics for all entities), true=enable discovery (send new /config topics for all entities)
-
-**topics.alarm.resetCache**: with empty or any payload (reset the cache and send fresh sensor and alarm data)
-
-**topics.alarm.bypass**: command to bypass/restore a zone
-
-
-**topics.sensors.topicType**: 'state' for publishing only "state" topic, 'zone' for publishing only "zone" topics (alarm, active, lowBattery and fault), '' (or undefined) for both types 
-
-**topics.sensors.state**: array containing all zones data in one payload
-
-**topics.sensors.zone.alarm**: single zone sensor for movement/alert detection (on or off)
-
-**topics.sensors.zone.active**: single zone sensor representing the active (on) or bypass (off) state
-
-**topics.sensors.zone.lowBattery**: single zone sensor for low battery detection (on)
-
-**topics.sensors.zone.fault**: single zone sensor for fault detection (on)
-
-
-```json
-    "topics" : {
-        "availability": "ialarm/alarm/availability",
-        "error" : "ialarm/alarm/error", 
-        "alarm" : {
-            "state" : "ialarm/alarm/state",
-            "command" : "ialarm/alarm/set",
-            "event" : "ialarm/alarm/event", 
-            "discovery" : "ialarm/alarm/discovery", 
-            "resetCache" : "ialarm/alarm/resetCache",
-            "bypass": "ialarm/alarm/zone/${zoneId}/bypass"
-        },
-        "sensors" : {
-            "topicType" : "state",
-            "state": "ialarm/sensors/state", 
-            "zone": {
-                "alarm": "ialarm/sensors/${zoneId}/alarm", 
-                "active": "ialarm/sensors/${zoneId}/active", 
-                "lowBattery": "ialarm/sensors/${zoneId}/battery", 
-                "fault": "ialarm/sensors/${zoneId}/fault" 
-            }
-        }
-    }
-
-```
-
-### payloads
-
-**payloads.alarmDecoder**: decode alarmCommand received state (accepting multiple payloads)
-
-**payloads.alarm**: published payload in "alarmState" command (accepting multiple payloads)
-
-**payloads.sensorOn**: binary sensor on value
-
-**payloads.sensorOff**: binary sensor off value
-
-
-Example with home assistant default payloads
-```json	
-    "payloads": {
-        "alarmAvailable" : "online", 
-        "alarmNotvailable" : "offline",
-        "alarmDecoder": {
-            "armAway" : ["armAway", "armedAway", "armed_away", "arm_away", "AA", "AwayArm"],
-            "armHome" : ["armHome", "armedHome", "armed_home", "arm_home", "SA", "HomeArm" ,"StayArm", "armStay", "armedStay", "arm_stay", "armed_stay"],
-            "disarm" : ["disarm", "disarmed", "D"],
-            "cancel" : ["cancel", "canceled", "C"],
-            "trigger": [ "trigger",  "triggered", "T"]
-        },
-        "alarm":{
-            "armAway" : "armed_away",
-            "armHome" : "armed_home",
-            "disarm" : "disarmed",
-            "cancel" : "cancel",
-            "triggered": "triggered"
-        },
-        "sensorOn" : "1", 
-        "sensorOff" : "0" 
-    },
-
-```
-
-Example with mqttthing (homebridge) default payloads
-
-Note: **cancel** is not used by mqqtthing
-
-```json	
-    "payloads": {
-        "alarmAvailable" : "online", 
-        "alarmNotvailable" : "offline",
-        "alarmDecoder": {
-            "armAway" : ["AA", "AwayArm"],
-            "armHome" : ["SA", "StayArm"],
-            "disarm" : ["D"],
-            "cancel" : ["cancel"],
-            "trigger": ["T"]
-        },
-        "alarm":{
-            "armAway" : "AA",
-            "armHome" : "SA",
-            "disarm" : "D",
-            "cancel" : "cancel", 
-            "triggered": "T"
-        }
-    },
-
+```yaml	
+name: AlarmName #(optional, if not provided will be your panel default name - TCPIP_PANEL for Antifurto365)
+server:
+  host: 192.168.1.81 #tcp panel ip
+  port: 18034  #default tcp panel port
+  username: admin #tcp panel username
+  password: password #tcp panel password
+  zones: #number of zones to publish/handle in an array of included zones: [1,2,3,4,5,6,15,19,22]. It seems that 40 is the alarm limit
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    #- 7 #this commented zone will not appear in Home Assistant
+    #- 8 #this commented zone will not appear in Home Assistant
+    #- 9 #this commented zone will not appear in Home Assistant
+    #- 10 #this commented zone will not appear in Home Assistant
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40  
+  polling_status: 30000  #milliseconds for polling alarm status (default is 30 seconds)
+  polling_events: 10000 #milliseconds for polling alarm log events (default is 10 seconds)
+mqtt:
+  host: 192.168.1.82 #mqtt server ip
+  port: 1883 #mqtt server port
+  username: admin #mqtt panel username
+  password: password #mqtt panel password
+  clientId: ialarm-mqtt #mqtt client id
+  cache: 5m #this will sends data only if changed or every 5 minutes
+  retain: true #mqtt retain
+hadiscovery:
+  alarm_qos: 2 #QoS for the alarm topic
+  sensors_qos: 0 #QoS for the sensors topic
+code: 1234 #HA frontend alarm code
+zoneName: Zone #zone prefix name (Zone 1 Kitchen, etc )
+events: #events sensor configuration
+  name: iAlarm last event
+  icon: mdi:message-alert
+bypass: #bypass switch configuration
+  name: Bypass
+  icon: mdi:lock-open
 ```
 
 ### specific zone config
 
-Most of the sensors are normally closed but some water leak works as normally open contact, so to correcly report them to home assistant the sensor can configured as "contactType" : "NO" and "statusProperty" : "open" (normally we check "problem" which is related to the status code != 0 and in this case is 16)To report the sensor as a different kind (smoke, gas, door, moisture, etc) just change "device_class" to [one of those supported by Home Assistant](https://www.home-assistant.io/integrations/binary_sensor/#device-class).
-```json	
-     "zones": {
-        "39": {
-            "contactType": "NO",
-            "device_class": "moisture",
-            "statusProperty": "fault"
-        }
-    }
+Sensor are exposed to Home Assistang using specific [device_class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) but if you want to personalize the sensor you can add a **zones** property to your yaml.
+
+Most of the sensors are normally closed but some water leak works as normally open contact, so to correcly report them to home assistant the sensor can configured as "contactType" : "NO" and "statusProperty" : "open".
+
+some examples:
+```yaml	
+zones: 
+  - number: 1
+    device_class: door
+  - number: 12
+    device_class: motion
+  - number: 13
+    device_class: motion
+  - number: 16
+    contactType: NO
+    device_class: moisture
+    statusProperty: fault
+```
+
+## mqtt topics
+
+mqtt topics and payloads can be configured to integrate it what you use. See
+[full.config.yaml](https://github.com/maxill1/ialarm-mqtt/blob/master/templates/full.config.yaml) for all possible configuration keys.
+
+### Example with mqttthing (homebridge) and default payloads
+
+Note: **cancel** is not used by mqqtthing
+
+```yaml
+payloads:
+  alarmAvailable: online
+  alarmNotvailable: offline
+  alarmDecoder:
+    armAway:
+      - AA
+      - AwayArm
+    armHome:
+      - SA
+      - StayArm
+    disarm:
+      - D
+    cancel:
+      - C
+    triggered:
+      - T
+  alarm:
+    armAway: armed_away
+    armHome: armed_home
+    disarm: disarmed
+    cancel: cancel
+    triggered: triggered
+  sensorOn: "1"
+  sensorOff: "0"
 
 ```
+
