@@ -2,7 +2,13 @@ ialarm-mqtt can be used directly via nodejs/npx or via docker/docker-compose
 
 ## running with Home Assistant Add-on
 1) Add https://github.com/maxill1/addons to your Home Assistant Add-on page (es. http://homeassistant.local:8123/hassio/store) following this guide: [installing-third-party-add-ons](https://www.home-assistant.io/common-tasks/os#installing-third-party-add-ons).
-2) search and install "ialarm-mqtt".
+2) search and install **ialarm-mqtt**.
+3) [configure the Add-on](https://github.com/maxill1/addons/tree/master/ialarm-mqtt)
+3) run it!
+
+#### development builds
+1) Add https://github.com/maxill1/addons to your Home Assistant Add-on page (es. http://homeassistant.local:8123/hassio/store) following this guide: [installing-third-party-add-ons](https://www.home-assistant.io/common-tasks/os#installing-third-party-add-ons).
+2) search and install **ialarm-mqtt-dev**.
 3) [configure the Add-on](https://github.com/maxill1/addons/tree/master/ialarm-mqtt)
 3) run it!
 
@@ -66,4 +72,10 @@ or
 npm install -g ialarm-mqtt 
 ialarm-mqtt -c /path/to/my/config.yaml
 ```
+or 
 
+```console
+git clone --branch dev https://github.com/maxill1/ialarm-mqtt.git
+cd ialarm-mqtt
+node bin/ialarm-mqtt.js -c /path/to/my/config.yaml
+```
